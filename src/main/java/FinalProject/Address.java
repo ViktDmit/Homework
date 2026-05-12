@@ -2,75 +2,76 @@ package FinalProject;
 
 import FinalProject.enumeration.Country;
 
-public class Address {
+public final class Address {
 
-    private Country country;
+  private final Country country;
 
-    private String region;
+  private final String region;
 
-    private String city;
+  private final String city;
 
-    private String street;
+  private final String street;
 
-    private String house;
+  private final String house;
 
-    private String appartment;
+  private final String appartment;
 
-    private String index;
+  private final String index;
 
-    public Country getCountry() {
-        return country;
+  public Address(Country country, String region, String city, String street,
+      String house, String appartment, String index) {
+    this.country = country;
+    this.region = region;
+    this.city = city;
+    this.street = street;
+    this.house = house;
+    this.appartment = appartment;
+    this.index = index;
+  }
+
+  public Country getCountry() {
+    return country;
+  }
+
+  public String getRegion() {
+    return region;
+  }
+
+  public String getCity() {
+    return city;
+  }
+
+  public String getStreet() {
+    return street;
+  }
+
+  public String getHouse() {
+    return house;
+  }
+
+  public String getAppartment() {
+    return appartment;
+  }
+
+  public String getIndex() {
+    return index;
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append(country).append(", ");
+    if (region != null && !region.isBlank()) {
+      sb.append(region).append(", ");
     }
-
-    public void setCountry(Country country) {
-        this.country = country;
+    sb.append(city).append(", ").append(street).append(" ").append(house);
+    if (appartment != null && !appartment.isBlank()) {
+      sb.append(", кв. ").append(appartment);
     }
-
-    public String getRegion() {
-        return region;
+    if (index != null && !index.isBlank()) {
+      sb.append(", ").append(index);
     }
-
-    public void setRegion(String region) {
-        this.region = region;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        this.city = city;
-    }
-
-    public String getStreet() {
-        return street;
-    }
-
-    public void setStreet(String street) {
-        this.street = street;
-    }
-
-    public String getHouse() {
-        return house;
-    }
-
-    public void setHouse(String house) {
-        this.house = house;
-    }
-
-    public String getAppartment() {
-        return appartment;
-    }
-
-    public void setAppartment(String appartment) {
-        this.appartment = appartment;
-    }
-
-    public String getIndex() {
-        return index;
-    }
-
-    public void setIndex(String index) {
-        this.index = index;
-    }
+    return sb.toString();
+  }
 }
+

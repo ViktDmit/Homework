@@ -1,23 +1,25 @@
 package ExerciseEight;
 
 public class Person {
-    private String fullName;
-    private Integer age;
 
-    public Person() {
-    }
+  private final String fullName;
+  private final Integer age;
 
-    public Person(String fullName, Integer age) {
-        this.fullName = fullName;
-        this.age = age;
-    }
+  public Person() {
+    this("default", 0);
+  }
 
-    public void move() {
-        System.out.println(fullName + " движется");
-    }
+  public Person(String fullName, Integer age) {
+    this.fullName = fullName;
+    this.age = age;
+  }
 
-    public void talk() {
-        System.out.println(fullName + ", возраст " + age + " говорит");
-    }
+  public void move() {
+    System.out.println(fullName + " движется");
+  }
+
+  public void talk() {
+    System.out.println(fullName + ", возраст " + age + " говорит");
+  }
 }
 
