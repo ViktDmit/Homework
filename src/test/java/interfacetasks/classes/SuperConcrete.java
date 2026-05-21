@@ -1,4 +1,4 @@
-package learn.classes;
+package interfacetasks.classes;
 
 public class SuperConcrete extends Concrete {
 

@@ -1,7 +1,7 @@
-package learn.classes;
+package interfacetasks.classes;
 
-import learn.interfaces.Breakable;
-import learn.interfaces.Flameable;
+import interfacetasks.interfaces.Breakable;
+import interfacetasks.interfaces.Flameable;
 
 public class Concrete implements Breakable, Flameable {
 

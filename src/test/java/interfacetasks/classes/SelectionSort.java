@@ -1,11 +1,14 @@
-package learn.classes;
+package interfacetasks.classes;
 
-import learn.interfaces.Sortable;
+import interfacetasks.interfaces.Sortable;
 
 public class SelectionSort implements Sortable {
 
   @Override
   public int[] sort(int[] array) {
+    if (array == null) {
+      return null;
+    }
     int[] result = array.clone();
     int n = result.length;
 

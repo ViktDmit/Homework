@@ -1,4 +1,4 @@
-package learn.interfaces;
+package interfacetasks.interfaces;
 
 public interface Breakable {
 

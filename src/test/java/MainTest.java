@@ -1,17 +1,15 @@
-package learn;
-
-import learn.classes.Airplane;
-import learn.classes.BubbleSort;
-import learn.classes.Concrete;
-import learn.classes.Glass;
-import learn.classes.Helicopter;
-import learn.classes.SelectionSort;
-import learn.classes.Spacecraft;
-import learn.classes.SuperConcrete;
-import learn.interfaces.Breakable;
-import learn.interfaces.Flameable;
-import learn.interfaces.Flyable;
-import learn.interfaces.Sortable;
+import interfacetasks.classes.Airplane;
+import interfacetasks.classes.BubbleSort;
+import interfacetasks.classes.Concrete;
+import interfacetasks.classes.Glass;
+import interfacetasks.classes.Helicopter;
+import interfacetasks.classes.SelectionSort;
+import interfacetasks.classes.Spacecraft;
+import interfacetasks.classes.SuperConcrete;
+import interfacetasks.interfaces.Breakable;
+import interfacetasks.interfaces.Flameable;
+import interfacetasks.interfaces.Flyable;
+import interfacetasks.interfaces.Sortable;
 import org.junit.jupiter.api.Test;
 
 public class MainTest {

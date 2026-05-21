@@ -1,6 +1,6 @@
-package learn.classes;
+package interfacetasks.classes;
 
-import learn.interfaces.Flyable;
+import interfacetasks.interfaces.Flyable;
 
 public class Spacecraft implements Flyable {
 
