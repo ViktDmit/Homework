@@ -4,19 +4,20 @@ import java.util.ArrayList;
 
 public class ColorReplacer {
 
-  public static void replaceColors(ArrayList<String> colorList,
-      String oldColor,
-      String newColor) {
+  public static void replaceColors(ArrayList<RusColor> colorList,
+      RusColor oldColor,
+      RusColor newColor) {
 
     if (colorList.contains(newColor)) {
-      System.out.printf("Цвет '%s' уже присутствует. Замена отменена.%n", newColor);
+      System.out.printf("Цвет '%s' уже присутствует. Замена отменена.%n", newColor.getRus() );
       return;
     }
     boolean found = false;
     for (int i = 0; i < colorList.size(); i++) {
-      if (oldColor.equals(colorList.get(i))) {
+      if (colorList.get(i) == oldColor) {   // сравнение enum по ссылке (==)
         colorList.set(i, newColor);
-        System.out.printf("Замена '%s' -> '%s' на позиции %d%n", oldColor, newColor, i);
+        System.out.printf("Замена '%s' -> '%s' на позиции %d%n",
+            oldColor.getRus(), newColor.getRus(), i);
         found = true;
       }
     }

@@ -1,10 +1,9 @@
-import static arraylist.SameMeltiset.sameMultiset;
-
+import arraylist.ColorReplacer;
+import arraylist.ListComparator;
 import arraylist.RusColor;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
-import arraylist.ColorReplacer;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -13,13 +12,13 @@ public class ArrayTest {
   @Test
   @DisplayName("Первое задание")
   void testOne() {
-    ArrayList<String> colors = new ArrayList<>();
+    ArrayList<RusColor> colors = new ArrayList<>();
 
-    colors.add(RusColor.КРАСНЫЙ.rus());
-    colors.add(RusColor.ОРАНЖЕВЫЙ.rus());
-    colors.add(RusColor.ЖЁЛТЫЙ.rus());
-    colors.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors.add(RusColor.ГОЛУБОЙ.rus());
+    colors.add(RusColor.RED);
+    colors.add(RusColor.ORANGE);
+    colors.add(RusColor.YELLOW);
+    colors.add(RusColor.GREEN);
+    colors.add(RusColor.CYAN);
 
     System.out.println("Список цветов: " + colors);
   }
@@ -30,14 +29,14 @@ public class ArrayTest {
 
     ArrayList<String> colors = new ArrayList<>();
 
-    colors.add(RusColor.КРАСНЫЙ.rus());
-    colors.add(RusColor.ОРАНЖЕВЫЙ.rus());
-    colors.add(RusColor.ЖЁЛТЫЙ.rus());
-    colors.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors.add(RusColor.ГОЛУБОЙ.rus());
+    colors.add(RusColor.RED.getRus());
+    colors.add(RusColor.ORANGE.getRus());
+    colors.add(RusColor.YELLOW.getRus());
+    colors.add(RusColor.GREEN.getRus());
+    colors.add(RusColor.CYAN.getRus());
 
     for (int i = 0; i < colors.size(); i++) {
-      String color = (String) colors.get(i);
+      String color = colors.get(i);
       if (color.length() > 3) {
         colors.set(i, color.substring(0, 3));
       }
@@ -52,16 +51,16 @@ public class ArrayTest {
 
     ArrayList<String> colors = new ArrayList<>();
 
-    colors.add(RusColor.КРАСНЫЙ.rus());
-    colors.add(RusColor.ОРАНЖЕВЫЙ.rus());
-    colors.add(RusColor.ЖЁЛТЫЙ.rus());
-    colors.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors.add(RusColor.ГОЛУБОЙ.rus());
-    colors.add(RusColor.СИНИЙ.rus());
-    colors.add(RusColor.ФИОЛЕТОВЫЙ.rus());
-    colors.add(RusColor.БЕЛЫЙ.rus());
-    colors.add(RusColor.ЧЁРНЫЙ.rus());
-    colors.add(RusColor.РОЗОВЫЙ.rus());
+    colors.add(RusColor.RED.getRus());
+    colors.add(RusColor.ORANGE.getRus());
+    colors.add(RusColor.YELLOW.getRus());
+    colors.add(RusColor.GREEN.getRus());
+    colors.add(RusColor.CYAN.getRus());
+    colors.add(RusColor.BLUE.getRus());
+    colors.add(RusColor.VIOLET.getRus());
+    colors.add(RusColor.WHITE.getRus());
+    colors.add(RusColor.BLACK.getRus());
+    colors.add(RusColor.PINK.getRus());
 
     ArrayList<String> filtered = new ArrayList<>();
     for (int i = 0; i < colors.size(); i++) {
@@ -78,16 +77,16 @@ public class ArrayTest {
   @DisplayName("Четвертое задание")
   void testFour() {
 
-    ArrayList<String> colors = new ArrayList<>();
-    colors.add(RusColor.КРАСНЫЙ.rus());
-    colors.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors.add(RusColor.СИНИЙ.rus());
-    colors.add(RusColor.ЖЁЛТЫЙ.rus());
-    colors.add(RusColor.БЕЛЫЙ.rus());
+    ArrayList<RusColor> colors = new ArrayList<>();
+    colors.add(RusColor.RED);
+    colors.add(RusColor.GREEN);
+    colors.add(RusColor.BLUE);
+    colors.add(RusColor.YELLOW);
+    colors.add(RusColor.WHITE);
 
     System.out.println("Исходный список: " + colors);
 
-    ColorReplacer.replaceColors(colors, RusColor.СИНИЙ.rus(), RusColor.ЧЁРНЫЙ.rus());
+    ColorReplacer.replaceColors(colors, RusColor.BLUE, RusColor.BLACK);
 
     System.out.println("Итоговый список: " + colors);
 
@@ -97,16 +96,16 @@ public class ArrayTest {
   @DisplayName("Четвертое задание без синего цвета в списке")
   void testFourPartTwo() {
 
-    ArrayList<String> colors = new ArrayList<>();
-    colors.add(RusColor.КРАСНЫЙ.rus());
-    colors.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors.add(RusColor.ЧЁРНЫЙ.rus());
-    colors.add(RusColor.ЖЁЛТЫЙ.rus());
-    colors.add(RusColor.БЕЛЫЙ.rus());
+    ArrayList<RusColor> colors = new ArrayList<>();
+    colors.add(RusColor.RED);
+    colors.add(RusColor.GREEN);
+    colors.add(RusColor.BLACK);
+    colors.add(RusColor.YELLOW);
+    colors.add(RusColor.WHITE);
 
     System.out.println("Исходный список: " + colors);
 
-    ColorReplacer.replaceColors(colors, RusColor.СИНИЙ.rus(), RusColor.ЧЁРНЫЙ.rus());
+    ColorReplacer.replaceColors(colors, RusColor.BLUE, RusColor.BLACK);
 
     System.out.println("Итоговый список: " + colors);
   }
@@ -115,18 +114,18 @@ public class ArrayTest {
   @DisplayName("Пятое задание")
   void testFive() {
 
-    ArrayList<String> colors = new ArrayList<>();
+    ArrayList<RusColor> colors = new ArrayList<>();
 
-    colors.add(RusColor.КРАСНЫЙ.rus());
-    colors.add(RusColor.ОРАНЖЕВЫЙ.rus());
-    colors.add(RusColor.ЖЁЛТЫЙ.rus());
-    colors.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors.add(RusColor.ГОЛУБОЙ.rus());
-    colors.add(RusColor.СИНИЙ.rus());
-    colors.add(RusColor.ФИОЛЕТОВЫЙ.rus());
-    colors.add(RusColor.БЕЛЫЙ.rus());
-    colors.add(RusColor.ЧЁРНЫЙ.rus());
-    colors.add(RusColor.РОЗОВЫЙ.rus());
+    colors.add(RusColor.RED);
+    colors.add(RusColor.ORANGE);
+    colors.add(RusColor.YELLOW);
+    colors.add(RusColor.GREEN);
+    colors.add(RusColor.CYAN);
+    colors.add(RusColor.BLUE);
+    colors.add(RusColor.VIOLET);
+    colors.add(RusColor.WHITE);
+    colors.add(RusColor.BLACK);
+    colors.add(RusColor.PINK);
 
     System.out.println("Весь список: " + colors);
 
@@ -141,29 +140,29 @@ public class ArrayTest {
   @DisplayName("Шестое задание")
   void testSix() {
 
-    ArrayList<String> colors1 = new ArrayList<>();
-    colors1.add(RusColor.КРАСНЫЙ.rus());
-    colors1.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors1.add(RusColor.СИНИЙ.rus());
-    colors1.add(RusColor.ЖЁЛТЫЙ.rus());
-    colors1.add(RusColor.ЗЕЛЁНЫЙ.rus());
+    ArrayList<RusColor> colors1 = new ArrayList<>();
+    colors1.add(RusColor.RED);
+    colors1.add(RusColor.GREEN);
+    colors1.add(RusColor.BLUE);
+    colors1.add(RusColor.YELLOW);
+    colors1.add(RusColor.GREEN);
 
-    ArrayList<String> colors2 = new ArrayList<>();
-    colors2.add(RusColor.СИНИЙ.rus());
-    colors2.add(RusColor.ЧЁРНЫЙ.rus());
-    colors2.add(RusColor.ОРАНЖЕВЫЙ.rus());
-    colors2.add(RusColor.РОЗОВЫЙ.rus());
-    colors2.add(RusColor.БЕЛЫЙ.rus());
+    ArrayList<RusColor> colors2 = new ArrayList<>();
+    colors2.add(RusColor.BLUE);
+    colors2.add(RusColor.BLACK);
+    colors2.add(RusColor.ORANGE);
+    colors2.add(RusColor.PINK);
+    colors2.add(RusColor.WHITE);
 
     System.out.println("Список 1: " + colors1);
     System.out.println("Список 2: " + colors2);
 
-    ArrayList<String> merged = new ArrayList<>(colors1);
+    ArrayList<RusColor> merged = new ArrayList<>(colors1);
     merged.addAll(colors2);
 
     System.out.println("Объединённый список: " + merged);
 
-    ArrayList<String> uniqueList = new ArrayList<>(new LinkedHashSet<>(merged));
+    ArrayList<RusColor> uniqueList = new ArrayList<>(new LinkedHashSet<>(merged));
 
     Collections.sort(uniqueList);
 
@@ -175,27 +174,27 @@ public class ArrayTest {
   void testSeven() {
 
     ArrayList<String> colors1 = new ArrayList<>();
-    colors1.add(RusColor.КРАСНЫЙ.rus());
-    colors1.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors1.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors1.add(RusColor.СИНИЙ.rus());
-    colors1.add(RusColor.КРАСНЫЙ.rus());
+    colors1.add(RusColor.RED.getRus());
+    colors1.add(RusColor.GREEN.getRus());
+    colors1.add(RusColor.GREEN.getRus());
+    colors1.add(RusColor.BLUE.getRus());
+    colors1.add(RusColor.RED.getRus());
 
     ArrayList<String> colors2 = new ArrayList<>();
-    colors2.add(RusColor.СИНИЙ.rus());
-    colors2.add(RusColor.КРАСНЫЙ.rus());
-    colors2.add(RusColor.ЗЕЛЁНЫЙ.rus());
-    colors2.add(RusColor.КРАСНЫЙ.rus());
-    colors2.add(RusColor.КРАСНЫЙ.rus());
+    colors2.add(RusColor.BLUE.getRus());
+    colors2.add(RusColor.RED.getRus());
+    colors2.add(RusColor.GREEN.getRus());
+    colors2.add(RusColor.RED.getRus());
+    colors2.add(RusColor.RED.getRus());
 
     System.out.println("Список 1: " + colors1);
     System.out.println("Список 2: " + colors2);
 
-    boolean check1 = colors1.size() == colors2.size();
+    boolean check1 = ListComparator.sameSize(colors1, colors2);
 
-    boolean check2 = sameMultiset(colors1, colors2);
+    boolean check2 = ListComparator.sameElements(colors1, colors2);
 
-    boolean check3 = colors1.equals(colors2);
+    boolean check3 = ListComparator.sameOrder(colors1, colors2);
 
     ArrayList<String> failedChecks = new ArrayList<>();
     if (!check1) {

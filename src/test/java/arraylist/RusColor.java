@@ -1,17 +1,16 @@
 package arraylist;
 
 public enum RusColor {
-  КРАСНЫЙ("Красный"),
-  ОРАНЖЕВЫЙ("Оранжевый"),
-  ЖЁЛТЫЙ("Жёлтый"),
-  ЗЕЛЁНЫЙ("Зелёный"),
-  ГОЛУБОЙ("Голубой"),
-  СИНИЙ("Синий"),
-  ФИОЛЕТОВЫЙ("Фиолетовый"),
-  БЕЛЫЙ("Белый"),
-  ЧЁРНЫЙ("Чёрный"),
-  РОЗОВЫЙ("Розовый")
-  ;
+  RED("Красный"),
+  ORANGE("Оранжевый"),
+  YELLOW("Жёлтый"),
+  GREEN("Зелёный"),
+  CYAN("Голубой"),
+  BLUE("Синий"),
+  VIOLET("Фиолетовый"),
+  WHITE("Белый"),
+  BLACK("Чёрный"),
+  PINK("Розовый");
 
   private final String rusName;
 
@@ -19,7 +18,13 @@ public enum RusColor {
     this.rusName = rusName;
   }
 
-  public String rus() {
+  public String getRus() {
+    return rusName;
+
+  }
+
+  @Override
+  public String toString() {
     return rusName;
   }
 }
