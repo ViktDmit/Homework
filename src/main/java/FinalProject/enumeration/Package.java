@@ -6,7 +6,6 @@ public enum Package {
   TETRAPAK("Тетрапак"),
   CARDBOARD("Картонная");
 
-
   private final String displayName;
 
   Package(String displayName) {
@@ -21,6 +20,5 @@ public enum Package {
   public String toString() {
     return displayName;
   }
-
 
 }

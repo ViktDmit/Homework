@@ -21,5 +21,4 @@ public enum Roasting {
     return displayName;
   }
 
-
 }

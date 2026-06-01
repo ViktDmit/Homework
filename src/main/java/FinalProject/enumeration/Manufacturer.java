@@ -24,5 +24,4 @@ public enum Manufacturer {
     return displayName;
   }
 
-
 }

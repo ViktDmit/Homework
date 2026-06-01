@@ -53,5 +53,10 @@ public abstract class Drink {
     return Package;
   }
 
+  @Override
+  public String toString() {
+    return String.format("%s (%.2f руб., %s, %s)",
+        name, price, manufacturer, Package);
+  }
 
 }

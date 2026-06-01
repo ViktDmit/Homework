@@ -23,7 +23,6 @@ public class CartItem {
     return drink;
   }
 
-
   public Short getCount() {
     return count;
   }
@@ -35,7 +34,13 @@ public class CartItem {
     this.count = count;
   }
 
+  @Override
+  public String toString() {
+    return String.format("%s x%d = %.2f руб.", drink, count, getSubtotal().doubleValue());
+  }
+
   public BigDecimal getSubtotal() {
     return drink.getPrice().multiply(BigDecimal.valueOf(count));
+
   }
 }

@@ -56,4 +56,22 @@ public final class Address {
   public String getIndex() {
     return index;
   }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append(country).append(", ");
+    if (region != null && !region.isBlank()) {
+      sb.append(region).append(", ");
+    }
+    sb.append(city).append(", ").append(street).append(" ").append(house);
+    if (appartment != null && !appartment.isBlank()) {
+      sb.append(", кв. ").append(appartment);
+    }
+    if (index != null && !index.isBlank()) {
+      sb.append(", ").append(index);
+    }
+    return sb.toString();
+  }
 }
+

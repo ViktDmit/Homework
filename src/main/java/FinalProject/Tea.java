@@ -24,10 +24,13 @@ public final class Tea extends Drink {
     return teaType;
   }
 
-
   public Aroma getAroma() {
     return aroma;
   }
 
+  @Override
+  public String toString() {
+    return super.toString() + String.format(", %s, аромат: %s", teaType, aroma);
+  }
 
 }

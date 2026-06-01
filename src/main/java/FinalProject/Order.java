@@ -48,7 +48,6 @@ public class Order {
     this.status = status;
   }
 
-
   public BigDecimal getTotalPrice() {
     BigDecimal sum = BigDecimal.ZERO;
     for (CartItem item : cartItemArray) {
@@ -56,4 +55,21 @@ public class Order {
     }
     return sum;
   }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("Заказ от ").append(orderDate)
+        .append("\nПокупатель: ").append(user.getName())
+        .append(" ").append(user.getLastName())
+        .append("\nАдрес: ").append(address)
+        .append("\nСтатус: ").append(status)
+        .append("\nСостав:\n");
+    for (CartItem item : cartItemArray) {
+      sb.append("  ").append(item).append("\n");
+    }
+    sb.append("Итого: ").append(getTotalPrice()).append(" руб.");
+    return sb.toString();
+  }
 }
+

@@ -46,21 +46,7 @@ public class Main {
     Order order = new Order(user, address, cartItems, Status.NEW);
 
     // 6. Вывод информации
-    System.out.println("=== Информация о заказе ===");
-    System.out.println("Дата: " + order.getOrderDate());
-    System.out.println(
-        "Покупатель: " + order.getUser().getName() + " " + order.getUser().getLastName());
-    System.out.println("Адрес: " + order.getAddress().getCountry() + ", " +
-        order.getAddress().getCity() + ", " + order.getAddress().getStreet() + " " +
-        order.getAddress().getHouse() + ", кв. " + order.getAddress().getAppartment());
-    System.out.println("Статус: " + order.getStatus());
-    System.out.println("Состав заказа:");
-    for (CartItem item : order.getCartItemArray()) {
-      System.out.printf("  - %s x%d = %.2f руб.%n",
-          item.getDrink().getName(),
-          item.getCount(),
-          item.getSubtotal().doubleValue());
-    }
-    System.out.printf("Итого: %.2f руб.%n", order.getTotalPrice().doubleValue());
+
+    System.out.println(order);
   }
 }

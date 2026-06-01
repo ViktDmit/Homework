@@ -5,7 +5,6 @@ public enum CoffeeType {
   BEAN("Зерно"),
   INSTANT("Растворимый");
 
-
   private final String displayName;
 
   CoffeeType(String displayName) {
@@ -20,6 +19,5 @@ public enum CoffeeType {
   public String toString() {
     return displayName;
   }
-
 
 }

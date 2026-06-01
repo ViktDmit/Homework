@@ -28,5 +28,9 @@ public final class Coffee extends Drink {
     return roasting;
   }
 
+  @Override
+  public String toString() {
+    return super.toString() + String.format(", %s, обжарка: %s", coffeeType, roasting);
+  }
 
 }

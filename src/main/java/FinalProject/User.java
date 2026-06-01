@@ -29,7 +29,6 @@ public class User {
     this.role = role;
   }
 
-
   public String getName() {
     return name;
   }
@@ -58,8 +57,13 @@ public class User {
     return role;
   }
 
-
   public void setPassword(String password) {
     this.password = password;
   }
+
+  @Override
+  public String toString() {
+    return String.format("%s %s (%s, %s)", name, lastName);
+  }
 }
+

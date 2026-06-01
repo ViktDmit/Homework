@@ -9,7 +9,6 @@ public class Person {
     this("default", 0);
   }
 
-
   public Person(String fullName, Integer age) {
     this.fullName = fullName;
     this.age = age;
