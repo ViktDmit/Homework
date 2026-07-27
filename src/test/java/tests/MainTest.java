@@ -1,3 +1,5 @@
+package tests;
+
 import interfacetasks.classes.Airplane;
 import interfacetasks.classes.BubbleSort;
 import interfacetasks.classes.Concrete;

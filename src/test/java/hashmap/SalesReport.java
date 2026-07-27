@@ -1,7 +1,6 @@
 package hashmap;
 
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -13,28 +12,28 @@ public class SalesReport {
     this.salesMap = new EnumMap<>(Product.class);
   }
 
-  public static SalesReport createWithInitialData() {
-    SalesReport report = new SalesReport();
-    for (Product p : Product.values()) {
-      report.addSale(p, p.getInitialSales());
-    }
-    return report;
-  }
-
   public void addSale(Product product, int amount) {
+    if (amount < 0) {
+      throw new IllegalArgumentException("Сумма продажи не может быть отрицательной: " + amount);
+    }
     salesMap.merge(product, amount, Integer::sum);
   }
 
   public void subtractSale(Product product, int amount) {
-    salesMap.computeIfPresent(product, (k, v) -> (v - amount >= 0) ? v - amount : v);
+    salesMap.computeIfPresent(product, (k, v) -> {
+      if (v - amount < 0) {
+        throw new IllegalArgumentException(
+            String.format(
+                "Недостаточно продаж для возврата по товару '%s': текущая сумма %d, пытаются вычесть %d",
+                product.getDisplayName(), v, amount)
+        );
+      }
+      return v - amount;
+    });
   }
 
   public void removeProduct(Product product) {
     salesMap.remove(product);
-  }
-
-  public boolean hasProduct(Product product) {
-    return salesMap.containsKey(product);
   }
 
   @Override

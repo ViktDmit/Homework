@@ -10,8 +10,6 @@ public enum Product {
   ROUTER("Роутер", 10000),
   WEIGHER("Весы", 1000);
 
-
-
   private final String displayName;
   private final int initialSales;
 
