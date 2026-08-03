@@ -1,9 +1,5 @@
 package tests;
 
-import Stream.CelestialBody;
-import Stream.StringCounter;
-import Stream.StringFinder;
-import Stream.StringFormatter;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Arrays;
@@ -16,6 +12,10 @@ import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
+import stream.CelestialBody;
+import stream.StringCounter;
+import stream.StringFinder;
+import stream.StringFormatter;
 
 public class StreamTest {
 
@@ -39,9 +39,9 @@ public class StreamTest {
     List<String> strings = Arrays.asList("Hello", "WORLD", "Java", null);
 
     List<String> lowercased = strings.stream()
-        .filter(s -> s != null)
+        .filter(Objects::nonNull)
         .map(String::toLowerCase)
-        .collect(Collectors.toList());
+        .toList();
 
     System.out.println("Исходный список: " + strings);
     System.out.println("В нижнем регистре: " + lowercased);
@@ -54,7 +54,7 @@ public class StreamTest {
     List<Integer> uniqueNumbers = numbers.stream()
         .filter(Objects::nonNull)
         .distinct()
-        .collect(Collectors.toList());
+        .toList();
 
     System.out.println("Исходный список: " + numbers);
     System.out.println("Список без повторов: " + uniqueNumbers);
@@ -84,7 +84,7 @@ public class StreamTest {
     List<Integer> sortedDesc = numbers.stream()
         .filter(Objects::nonNull)
         .sorted(Comparator.reverseOrder())
-        .collect(Collectors.toList());
+        .toList();
 
     System.out.println("Исходный список: " + numbers);
     System.out.println("Отсортированный по убыванию: " + sortedDesc);
@@ -97,17 +97,17 @@ public class StreamTest {
 
     Optional<String> result1 = StringFinder.findFirstStartingWith(words, "ap");
     System.out.println(
-        "Первая строка на 'ap' (регистр): " + result1.orElse("не найдено")); // "apple"
+        "Первая строка на 'ap' (регистр): " + result1.orElse("не найдено"));
 
     Optional<String> result2 = StringFinder.findFirstStartingWithIgnoreCase(words, "AV");
     System.out.println(
-        "Первая строка на 'av' (без учёта регистра): " + result2.orElse("не найдено")); // "avocado"
+        "Первая строка на 'av' (без учёта регистра): " + result2.orElse("не найдено"));
 
     Optional<String> result3 = StringFinder.findFirstStartingWith(words, "xyz");
-    System.out.println("Первая строка на 'xyz': " + result3.orElse("не найдено")); // "не найдено"
+    System.out.println("Первая строка на 'xyz': " + result3.orElse("не найдено"));
 
     Optional<String> result4 = StringFinder.findFirstStartingWith(null, "a");
-    System.out.println("Поиск в null-списке: " + result4.orElse("не найдено")); // "не найдено"
+    System.out.println("Поиск в null-списке: " + result4.orElse("не найдено"));
   }
 
   @Test
@@ -119,9 +119,10 @@ public class StreamTest {
     map.put(4, "date");
     map.put(5, "elderberry");
 
-    List<String> stringList = map.values()
+    List<String> stringList = map.entrySet()
         .stream()
-        .collect(Collectors.toList());
+        .map(Map.Entry::getValue)
+        .toList();
 
     System.out.println("Исходная карта: " + map);
     System.out.println("Список строк: " + stringList);
@@ -165,7 +166,7 @@ public class StreamTest {
     );
 
     Map<String, BigInteger> massMap = bodies.stream()
-        .filter(body -> body != null)
+        .filter(Objects::nonNull)
         .collect(Collectors.toMap(
             CelestialBody::getBodyDesignation,
             CelestialBody::getBodyMass,

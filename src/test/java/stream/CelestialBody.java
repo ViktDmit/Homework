@@ -1,4 +1,4 @@
-package Stream;
+package stream;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;

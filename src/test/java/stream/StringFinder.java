@@ -1,4 +1,4 @@
-package Stream;
+package stream;
 
 import java.util.List;
 import java.util.Optional;
