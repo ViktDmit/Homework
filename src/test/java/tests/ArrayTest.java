@@ -1,3 +1,5 @@
+package tests;
+
 import arraylist.ColorReplacer;
 import arraylist.ListComparator;
 import arraylist.RusColor;

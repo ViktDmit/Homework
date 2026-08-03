@@ -9,7 +9,7 @@ public class ColorReplacer {
       RusColor newColor) {
 
     if (colorList.contains(newColor)) {
-      System.out.printf("Цвет '%s' уже присутствует. Замена отменена.%n", newColor.getRus() );
+      System.out.printf("Цвет '%s' уже присутствует. Замена отменена.%n", newColor.getRus());
       return;
     }
     boolean found = false;
